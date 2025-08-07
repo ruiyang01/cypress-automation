@@ -1,0 +1,4 @@
+{
+  "password": "Test12345!",
+  "note": "This password is now also available via Cypress.env('TEST_PASSWORD')"
+}

@@ -1,0 +1,37 @@
+name: Authentication Tests
+
+on:
+  push:
+    paths:
+      - 'cypress/e2e/parabank/user-auth.cy.ts'
+      - 'cypress/support/**'
+  pull_request:
+    paths:
+      - 'cypress/e2e/parabank/user-auth.cy.ts'
+      - 'cypress/support/**'
+
+jobs:
+  auth-tests:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Authentication tests
+        uses: cypress-io/github-action@v6
+        env:
+          CYPRESS_TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
+        with:
+          browser: chrome
+          headless: true
+          spec: cypress/e2e/parabank/user-auth.cy.ts

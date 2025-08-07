@@ -1,0 +1,59 @@
+name: Cypress Parallel Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-auth:
+    runs-on: ubuntu-latest
+    name: Authentication Tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+      - run: npm ci
+      - uses: cypress-io/github-action@v6
+        env:
+          CYPRESS_TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
+        with:
+          browser: chrome
+          spec: cypress/e2e/parabank/user-auth.cy.ts
+
+  test-accounts:
+    runs-on: ubuntu-latest
+    name: Account Operations Tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+      - run: npm ci
+      - uses: cypress-io/github-action@v6
+        env:
+          CYPRESS_TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
+        with:
+          browser: chrome
+          spec: cypress/e2e/parabank/account-operations.cy.ts
+
+  test-transfers:
+    runs-on: ubuntu-latest
+    name: Money Transfer Tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+      - run: npm ci
+      - uses: cypress-io/github-action@v6
+        env:
+          CYPRESS_TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
+        with:
+          browser: chrome
+          spec: cypress/e2e/parabank/money-transfer.cy.ts

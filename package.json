@@ -1,0 +1,18 @@
+{
+  "scripts": {
+    "test": "cypress run",
+    "test:chrome": "cypress run --browser chrome",
+    "test:headed": "cypress run --headed",
+    "test:auth": "cypress run --spec 'cypress/e2e/parabank/user-auth.cy.ts'",
+    "test:accounts": "cypress run --spec 'cypress/e2e/parabank/account-operations.cy.ts'",
+    "test:transfer": "cypress run --spec 'cypress/e2e/parabank/money-transfer.cy.ts'",
+    "cypress:open": "cypress open"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^7.4.0",
+    "cypress": "^14.5.3"
+  },
+  "dependencies": {
+    "typescript": "^4.7.4"
+  }
+}
